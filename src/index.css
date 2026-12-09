@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f5f8ff;
+  --bg-elevated: #ffffff;
+  --text-primary: #10182b;
+  --text-secondary: #475569;
+  --border-subtle: rgba(50, 107, 255, 0.14);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.68);
+  --glass-bg-medium: rgba(255, 255, 255, 0.78);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 12px 40px rgba(20, 40, 90, 0.08);
+  --font-scale: 1;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #0a1020;
+  --bg-elevated: #111b33;
+  --text-primary: #f5f8ff;
+  --text-secondary: #b6c6e3;
+  --border-subtle: rgba(105, 183, 255, 0.22);
+  --glass-bg-subtle: rgba(16, 24, 43, 0.72);
+  --glass-bg-medium: rgba(18, 28, 52, 0.82);
+  --glass-bg-elevated: rgba(22, 34, 62, 0.92);
+  --glass-border: rgba(105, 183, 255, 0.24);
+  --glass-shadow: 0 16px 48px rgba(0, 0, 0, 0.42);
+}
+
+[data-contrast='high'] {
+  --bg-primary: #ffffff;
+  --bg-elevated: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --border-subtle: #000000;
+  --glass-bg-subtle: #ffffff;
+  --glass-bg-medium: #ffffff;
+  --glass-bg-elevated: #ffffff;
+  --glass-border: #000000;
+}
+
+[data-theme='dark'][data-contrast='high'] {
+  --bg-primary: #000000;
+  --bg-elevated: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-secondary: #f8fafc;
+  --border-subtle: #ffe066;
+  --glass-bg-subtle: #0a0a0a;
+  --glass-bg-medium: #0a0a0a;
+  --glass-bg-elevated: #111111;
+  --glass-border: #ffe066;
+}
+
+[data-font-size='normal'] {
+  font-size: 16px;
+}
+
+[data-font-size='large'] {
+  font-size: 18.5px;
+}
+
+[data-font-size='extra_large'] {
+  font-size: 21px;
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100%;
+  font-family: 'Plus Jakarta Sans', 'Inter', 'Manrope', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+/* Accessible keyboard focus indicator */
+*:focus-visible {
+  outline: 3px solid #326bff;
+  outline-offset: 2px;
+}
+
+[data-contrast='high'] *:focus-visible {
+  outline: 4px solid #ffb547;
+  outline-offset: 2px;
+}
+
+/* Glassmorphism Design System with solid fallbacks */
+.glass-subtle {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-medium {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-shadow);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-subtle {
+    background: var(--glass-bg-subtle);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+  .glass-medium {
+    background: var(--glass-bg-medium);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+  }
+  .glass-elevated {
+    background: var(--glass-bg-elevated);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+  }
+}
+
+[data-contrast='high'] .glass-subtle,
+[data-contrast='high'] .glass-medium,
+[data-contrast='high'] .glass-elevated {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-width: 2px;
+}
+
+/* Ambient mesh gradient background */
+.sahai-ambient-bg {
+  background-image:
+    radial-gradient(at 10% 10%, rgba(50, 107, 255, 0.14) 0px, transparent 45%),
+    radial-gradient(at 88% 12%, rgba(105, 183, 255, 0.16) 0px, transparent 42%),
+    radial-gradient(at 50% 95%, rgba(255, 181, 71, 0.11) 0px, transparent 48%);
+}
+
+[data-theme='dark'] .sahai-ambient-bg {
+  background-image:
+    radial-gradient(at 12% 10%, rgba(50, 107, 255, 0.24) 0px, transparent 48%),
+    radial-gradient(at 88% 15%, rgba(105, 183, 255, 0.15) 0px, transparent 44%),
+    radial-gradient(at 50% 92%, rgba(255, 181, 71, 0.09) 0px, transparent 48%);
+}
+
+[data-contrast='high'] .sahai-ambient-bg {
+  background-image: none;
+}
+
+/* Respect reduced motion globally & via Accessibility setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Touch targets & safe area */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}

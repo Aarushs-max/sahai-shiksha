@@ -1,0 +1,19 @@
+{
+  "name": "SahAI Shiksha",
+  "short_name": "SahAI Shiksha",
+  "description": "Multilingual voice-first inclusive learning platform in Hindi, Marathi, and English. Nirman Lab, Terna Engineering College.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A1020",
+  "theme_color": "#10182B",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icons/sahai-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "accessibility"]
+}

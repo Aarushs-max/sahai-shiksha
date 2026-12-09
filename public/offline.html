@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SahAI Shiksha — Offline Mode</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: linear-gradient(135deg, #10182b, #1d356b);
+        color: #f5f8ff;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 440px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 24px;
+        padding: 32px 24px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin: 12px 0 8px;
+        font-size: 1.5rem;
+      }
+      p {
+        color: #d6e3ff;
+        line-height: 1.6;
+        font-size: 1rem;
+      }
+      button {
+        margin-top: 20px;
+        background: #ffb547;
+        color: #10182b;
+        border: none;
+        border-radius: 14px;
+        padding: 14px 24px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 48px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img src="/icons/sahai-icon.svg" alt="SahAI Shiksha" width="64" height="64" />
+      <h1>You are currently offline</h1>
+      <p>
+        Downloaded lessons and saved quizzes in SahAI Shiksha remain available on your device.
+        Tap Retry once internet connectivity returns to sync your progress.
+      </p>
+      <button onclick="window.location.href='/'">Open Downloaded Library</button>
+    </main>
+  </body>
+</html>
